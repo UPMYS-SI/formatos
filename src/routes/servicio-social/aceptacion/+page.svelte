@@ -10,6 +10,7 @@
   import FormNav from '$lib/components/FormNav.svelte';
   import PreviewPanel from '$lib/components/PreviewPanel.svelte';
   import { carreras } from '$lib/data/carreras.js';
+  import { cargos } from '$lib/data/cargos.js';
   import { exportToDocx, bold, plain } from '$lib/utils/exportWord.js';
   import { Paragraph, AlignmentType } from 'docx';
   import { loadFormMemory, rememberFormValues, saveFormMemory } from '$lib/utils/formMemory.js';
@@ -130,11 +131,11 @@
     children.push(...blankDocxParas(1, lineSpacing));
 
     children.push(new Paragraph({
-      children: [bold('DR. LUIS MIGUEL FLORES CAMPAÑA')],
+      children: [bold(cargos.rector.nombre.toLocaleUpperCase('es-MX'))],
       spacing: { after: 0, line: lineSpacing },
     }));
     children.push(new Paragraph({
-      children: [plain('Rector de la Universidad Politécnica del Mar y la Sierra')],
+      children: [plain(cargos.rector.cargo)],
       spacing: { after: 0, line: lineSpacing },
     }));
     children.push(new Paragraph({
@@ -288,8 +289,8 @@
             {(form.lugar || '[Lugar]').replace(/\.+$/, '')}. <b>{formatFechaLarga(form.fecha)}</b>.
           </div>
           <div style="line-height:1.6;">
-            <div style="display:block;font-weight:800;font-size:12px;">DR. LUIS MIGUEL FLORES CAMPAÑA</div>
-            <div style="display:block;font-size:11px;">Rector de la Universidad Politécnica del Mar y la Sierra</div>
+            <div style="display:block;font-weight:800;font-size:12px;">{cargos.rector.nombre.toLocaleUpperCase('es-MX')}</div>
+            <div style="display:block;font-size:11px;">{cargos.rector.cargo}</div>
             <div style="display:block;font-size:11px;">Presente.-</div>
           </div>
           <div style="text-align:justify;padding-top:1rem;">

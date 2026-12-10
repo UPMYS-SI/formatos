@@ -11,6 +11,7 @@
   import FormNav from '$lib/components/FormNav.svelte';
   import PreviewPanel from '$lib/components/PreviewPanel.svelte';
   import { carreras } from '$lib/data/carreras.js';
+  import { cargos } from '$lib/data/cargos.js';
   import { exportToDocx, fetchImageAsUint8Array, bold, plain, imagePara } from '$lib/utils/exportWord.js';
   import { Paragraph, AlignmentType } from 'docx';
   import { loadFormMemory, rememberFormValues, saveFormMemory } from '$lib/utils/formMemory.js';
@@ -125,11 +126,11 @@
     }));
 
     children.push(new Paragraph({
-      children: [bold('DR. ABRAHAM HI RIVERA')],
+      children: [bold(cargos.secretarioAcademico.nombre.toLocaleUpperCase('es-MX'))],
       spacing: { after: 0, line: lineSpacing },
     }));
     children.push(new Paragraph({
-      children: [bold('SECRETARIO ACADÉMICO DE LA UNIVERSIDAD')],
+      children: [bold(`${cargos.secretarioAcademico.cargo.toLocaleUpperCase('es-MX')} DE LA UNIVERSIDAD`)],
       spacing: { after: 0, line: lineSpacing },
     }));
     children.push(new Paragraph({
@@ -281,8 +282,8 @@
           </div>
           <div style="text-align:right;color:var(--text-secondary);margin-bottom:1rem;">La Cruz, Elota, Sinaloa. <b>{formatFechaLarga(form.fecha)}</b>.</div>
           <div style="line-height:1.6;">
-            <div style="display:block;font-weight:800;font-size:12px;">DR. ABRAHAM HI RIVERA</div>
-            <div style="display:block;font-weight:800;font-size:10px;">SECRETARIO ACADÉMICO DE LA UNIVERSIDAD</div>
+            <div style="display:block;font-weight:800;font-size:12px;">{cargos.secretarioAcademico.nombre.toLocaleUpperCase('es-MX')}</div>
+            <div style="display:block;font-weight:800;font-size:10px;">{cargos.secretarioAcademico.cargo.toLocaleUpperCase('es-MX')} DE LA UNIVERSIDAD</div>
             <div style="display:block;font-weight:800;font-size:10px;">POLITÉCNICA DEL MAR Y LA SIERRA</div>
             <div style="display:block;font-weight:800;font-size:10px;">P R E S E N T E.-</div>
           </div>

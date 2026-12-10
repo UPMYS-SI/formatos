@@ -12,6 +12,7 @@
   import PreviewPanel from '$lib/components/PreviewPanel.svelte';
   import { carreras } from '$lib/data/carreras.js';
   import { actividadOptions } from '$lib/data/forms.js';
+  import { cargos } from '$lib/data/cargos.js';
   import { exportToDocx, bold, plain, cell, row, table, para, headerPara, pageBreakPara } from '$lib/utils/exportWord.js';
   import { Paragraph, TextRun, AlignmentType, BorderStyle, WidthType, Table } from 'docx';
   import { loadFormMemory, rememberFormValues, saveFormMemory } from '$lib/utils/formMemory.js';
@@ -151,12 +152,12 @@
     }));
 
     children.push(new Paragraph({
-      children: [bold('Dr. Luis Miguel Flores Campaña')],
+      children: [bold(cargos.rector.nombre)],
       spacing: { after: 0, line: lineSpacing },
     }));
 
     children.push(new Paragraph({
-      children: [new TextRun({ text: 'Rector de la Universidad Politécnica del Mar y la Sierra', font: 'Arial', size: 24 })],
+      children: [new TextRun({ text: cargos.rector.cargo, font: 'Arial', size: 24 })],
       spacing: { after: 0, line: lineSpacing },
     }));
 
@@ -356,7 +357,7 @@
       <div class="sticky" style="top: 80px;">
         <PreviewPanel title="Vista Previa de la Carta" badge="F-02 Oficial">
           <div style="text-align:right;color:var(--text-secondary);margin-bottom:1rem;">La Cruz, Elota, Sinaloa, a <span style="border-bottom:1px solid var(--border);font-weight:600;padding:0 4px;">{formatDateText(form.fecha)}</span>.</div>
-          <div style="padding-top:1rem;line-height:1.6;"><div style="display:block;font-weight:800;font-size:12px;">Dr. Luis Miguel Flores Campaña</div><div style="display:block;color:var(--text-secondary);font-size:10px;">Rector de la Universidad Politécnica del Mar y la Sierra</div><div style="display:block;font-weight:600;color:var(--text-secondary);">Presente. -</div></div>
+          <div style="padding-top:1rem;line-height:1.6;"><div style="display:block;font-weight:800;font-size:12px;">{cargos.rector.nombre}</div><div style="display:block;color:var(--text-secondary);font-size:10px;">{cargos.rector.cargo}</div><div style="display:block;font-weight:600;color:var(--text-secondary);">Presente. -</div></div>
           <div style="text-align:justify;text-indent:40px;padding-top:0.5rem;">Por medio de la presente hago constar que el/la <b>C. {fullStudentName() || '[Nombre del Alumno]'}</b>, de la carrera de <b>{form.carrera || '[Carrera]'}</b>, ha sido aceptado para que realice su <b style="color:var(--primary-700);">{form.actividad}</b> en el área de <b>{form.area || '[Área/Departamento]'}</b> de la empresa <b>{form.empresa || '[Nombre de la Empresa]'}</b>, participando en el proyecto titulado: <i>"{form.proyecto || '[Título del Proyecto]'}"</i>, durante el periodo comprendido del <b>{formatDateText(form.inicio)}</b> al <b>{formatDateText(form.fin)}</b>, con horario de <b>{formatTime(form.entrada)}</b> a <b>{formatTime(form.salida)}</b> horas hasta acumular un total de <b>{form.horas}</b> horas.</div>
           <div style="text-align:justify;padding-top:0.25rem;">El/La estudiante arriba mencionada(o) colaborará en actividades propias de su perfil profesional tales como:</div>
           <ul style="list-style-type:disc;padding-left:20px;margin:0.5rem 0;color:var(--text-secondary);">
