@@ -6,7 +6,7 @@ export const carreras = [
       'Ingeniería en Tecnologías de Manufactura',
       'Ingeniería en Agrotecnología',
       'Ingeniería en Producción Animal',
-      'Ingeniería en Agroindustria'
+      'Ingeniería Agroindustrial'
     ]
   },
   {
