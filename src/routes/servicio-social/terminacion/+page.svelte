@@ -11,6 +11,7 @@
   import FormNav from '$lib/components/FormNav.svelte';
   import PreviewPanel from '$lib/components/PreviewPanel.svelte';
   import { carreras } from '$lib/data/carreras.js';
+  import { cargos } from '$lib/data/cargos.js';
   import { exportToDocx, bold, plain } from '$lib/utils/exportWord.js';
   import { Paragraph, AlignmentType } from 'docx';
   import { loadFormMemory, rememberFormValues, saveFormMemory } from '$lib/utils/formMemory.js';
@@ -146,15 +147,11 @@
     children.push(...blankDocxParas(1));
 
     children.push(new Paragraph({
-      children: [bold('Dr. Luis Miguel Flores Campaña')],
+      children: [bold(cargos.rector.nombre)],
       spacing: { after: 0, line: BODY_LINE }
     }));
     children.push(new Paragraph({
-      children: [plain('Rector de la Universidad Politécnica')],
-      spacing: { after: 0, line: BODY_LINE }
-    }));
-    children.push(new Paragraph({
-      children: [plain('del Mar y la Sierra')],
+      children: [plain(cargos.rector.cargo)],
       spacing: { after: 0, line: BODY_LINE }
     }));
     children.push(new Paragraph({
@@ -165,12 +162,12 @@
     children.push(...blankDocxParas(1));
 
     children.push(new Paragraph({
-      children: [bold("At'n Dr. Abraham Hi Rivera")],
+      children: [bold(`At'n ${cargos.secretarioAcademico.nombre}`)],
       alignment: AlignmentType.RIGHT,
       spacing: { after: 0, line: BODY_LINE }
     }));
     children.push(new Paragraph({
-      children: [plain('Secretario Académico')],
+      children: [plain(cargos.secretarioAcademico.cargo)],
       alignment: AlignmentType.RIGHT,
       spacing: { after: 0, line: BODY_LINE }
     }));
@@ -344,15 +341,14 @@
             <p class="preview-date">La Cruz, Elota, Sinaloa; México., a {formatDateText(form.fecha)}</p>
 
             <div class="preview-addressee">
-              <div class="preview-strong">Dr. Luis Miguel Flores Campaña</div>
-              <div>Rector de la Universidad Politécnica</div>
-              <div>del Mar y la Sierra</div>
+              <div class="preview-strong">{cargos.rector.nombre}</div>
+              <div>{cargos.rector.cargo}</div>
               <div>P r e s e n t e.-</div>
             </div>
 
             <div class="preview-copy">
-              <div class="preview-strong">At'n Dr. Abraham Hi Rivera</div>
-              <div>Secretario Académico</div>
+              <div class="preview-strong">At'n {cargos.secretarioAcademico.nombre}</div>
+              <div>{cargos.secretarioAcademico.cargo}</div>
               <div class="preview-copy-spacer" aria-hidden="true"></div>
               <div class="preview-copy-spacer" aria-hidden="true"></div>
             </div>

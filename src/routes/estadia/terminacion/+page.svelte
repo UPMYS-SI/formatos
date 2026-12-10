@@ -12,6 +12,7 @@
   import PreviewPanel from '$lib/components/PreviewPanel.svelte';
   import { carreras } from '$lib/data/carreras.js';
   import { actividadOptions } from '$lib/data/forms.js';
+  import { cargos } from '$lib/data/cargos.js';
   import { exportToDocx, bold, plain, cell, row, table, para, headerPara, pageBreakPara } from '$lib/utils/exportWord.js';
   import { Paragraph, TextRun, AlignmentType, BorderStyle, WidthType, Table } from 'docx';
   import { loadFormMemory, rememberFormValues, saveFormMemory } from '$lib/utils/formMemory.js';
@@ -87,12 +88,12 @@
     }));
 
     children.push(new Paragraph({
-      children: [bold('Dr. Abraham Hi Rivera')],
+      children: [bold(cargos.rector.nombre)],
       spacing: { after: 0, line: lineSpacing },
     }));
 
     children.push(new Paragraph({
-      children: [new TextRun({ text: 'Encargado de despacho de Rectoría de la Universidad Politécnica del Mar y la Sierra', font: 'Arial', size: 24 })],
+      children: [new TextRun({ text: cargos.rector.cargo, font: 'Arial', size: 24 })],
       spacing: { after: 0, line: lineSpacing },
     }));
 
@@ -236,6 +237,6 @@
         </div>
       </form>
     </div>
-    <div class="lg:col-span-5"><div class="sticky" style="top: 80px;"><PreviewPanel title="Vista Previa en Tiempo Real" badge="F-06 Oficial"><div style="text-align:right;color:var(--text-secondary);margin-bottom:0.5rem;">La Cruz, Elota, Sinaloa, a <b>{formatDateText(form.fecha)}</b>.</div><div style="text-align:right;font-weight:800;font-size:10px;text-transform:uppercase;color:var(--text-primary);margin-bottom:0.75rem;">ASUNTO: F-06 TERMINACIÓN DE {form.actividad}</div><div style="padding-top:0.5rem;line-height:1.6;"><div style="display:block;font-weight:800;font-size:12px;">Dr. Luis Miguel Flores Campaña</div><div style="display:block;color:var(--text-secondary);font-size:10px;">Rector de la Universidad Politécnica del Mar y la Sierra</div><div style="display:block;font-weight:600;color:var(--text-secondary);">Presente. -</div></div><div style="text-align:justify;text-indent:40px;padding-top:0.25rem;">Por este conducto se le HACE CONSTAR que el/la alumno(a): <b>C. {fullStudentName() || '[Nombre del Alumno]'}</b>, con número de matrícula <b>{form.matricula || '[Matrícula]'}</b> de la carrera de <b>{form.carrera || '[Carrera]'}</b> <b>HA CONCLUIDO SATISFACTORIAMENTE</b> su periodo de <b>{form.actividad} profesional</b> en las instalaciones de <b>{form.area || '[Área/Departamento]'}</b> de esta empresa <b>{form.empresa || '[Nombre de la Empresa]'}</b>. El mencionado alumno asistió en el periodo del <b>{formatDateText(form.inicio)}</b> al <b>{formatDateText(form.fin)}</b> hasta un total de <b>{form.horas}</b> horas de labores, en las cuales realizó actividades como:</div><ul style="list-style-type:disc;padding-left:20px;margin:0.5rem 0;color:var(--text-secondary);">{#each activityItems() as item}<li style="margin-bottom:4px;">{item}</li>{/each}</ul><div style="text-align:justify;padding-top:0.25rem;">Sin otro particular, quedo a sus apreciables órdenes.</div><div style="text-align:center;padding-top:2rem;color:var(--text-primary);"><div style="font-weight:700;letter-spacing:0.1em;font-size:10px;">ATENTAMENTE</div><div style="height:48px;"></div><div style="font-weight:800;border-top:1px solid var(--border);padding-top:4px;width:75%;margin:0 auto;font-size:11px;">{form.responsable || '[Responsable]'}</div><div style="color:var(--text-muted);font-size:9px;">{form.cargo || '[Cargo del Responsable]'}</div></div></PreviewPanel></div></div>
+    <div class="lg:col-span-5"><div class="sticky" style="top: 80px;"><PreviewPanel title="Vista Previa en Tiempo Real" badge="F-06 Oficial"><div style="text-align:right;color:var(--text-secondary);margin-bottom:0.5rem;">La Cruz, Elota, Sinaloa, a <b>{formatDateText(form.fecha)}</b>.</div><div style="text-align:right;font-weight:800;font-size:10px;text-transform:uppercase;color:var(--text-primary);margin-bottom:0.75rem;">ASUNTO: F-06 TERMINACIÓN DE {form.actividad}</div><div style="padding-top:0.5rem;line-height:1.6;"><div style="display:block;font-weight:800;font-size:12px;">{cargos.rector.nombre}</div><div style="display:block;color:var(--text-secondary);font-size:10px;">{cargos.rector.cargo}</div><div style="display:block;font-weight:600;color:var(--text-secondary);">Presente. -</div></div><div style="text-align:justify;text-indent:40px;padding-top:0.25rem;">Por este conducto se le HACE CONSTAR que el/la alumno(a): <b>C. {fullStudentName() || '[Nombre del Alumno]'}</b>, con número de matrícula <b>{form.matricula || '[Matrícula]'}</b> de la carrera de <b>{form.carrera || '[Carrera]'}</b> <b>HA CONCLUIDO SATISFACTORIAMENTE</b> su periodo de <b>{form.actividad} profesional</b> en las instalaciones de <b>{form.area || '[Área/Departamento]'}</b> de esta empresa <b>{form.empresa || '[Nombre de la Empresa]'}</b>. El mencionado alumno asistió en el periodo del <b>{formatDateText(form.inicio)}</b> al <b>{formatDateText(form.fin)}</b> hasta un total de <b>{form.horas}</b> horas de labores, en las cuales realizó actividades como:</div><ul style="list-style-type:disc;padding-left:20px;margin:0.5rem 0;color:var(--text-secondary);">{#each activityItems() as item}<li style="margin-bottom:4px;">{item}</li>{/each}</ul><div style="text-align:justify;padding-top:0.25rem;">Sin otro particular, quedo a sus apreciables órdenes.</div><div style="text-align:center;padding-top:2rem;color:var(--text-primary);"><div style="font-weight:700;letter-spacing:0.1em;font-size:10px;">ATENTAMENTE</div><div style="height:48px;"></div><div style="font-weight:800;border-top:1px solid var(--border);padding-top:4px;width:75%;margin:0 auto;font-size:11px;">{form.responsable || '[Responsable]'}</div><div style="color:var(--text-muted);font-size:9px;">{form.cargo || '[Cargo del Responsable]'}</div></div></PreviewPanel></div></div>
   </div>
 </main>
