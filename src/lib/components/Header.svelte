@@ -1,7 +1,7 @@
 <script>
   import ArrowLeft from '@lucide/svelte/icons/arrow-left';
 
-  let { title = 'Portal de Estadías Profesionales', showBack = false, backHref = '/' } = $props();
+  let { title = 'Formatos UPMYS', showBack = false, backHref = '/' } = $props();
 </script>
 
 <header class="institutional-header">

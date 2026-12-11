@@ -1,5 +1,5 @@
 {
-  "name": "upmys-generador-formatos",
+  "name": "formatos-upmys",
   "description": "Generador de formularios universitarios en formato DOCX",
   "private": true,
   "version": "0.1.0",
