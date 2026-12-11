@@ -1,10 +1,10 @@
-# UPMYS Generador de Formatos
+# Formatos UPMYS
 
 Una aplicación web para generar documentos en formato Word a partir de formularios, diseñada para los trámites de estadía profesional y servicio social de la universidad.
 
 ## Descripción
 
-**UPMYS Generador de Formatos** permite completar formularios en línea y exportarlos como documentos Word (.docx) listos para revisar, imprimir y firmar. La aplicación simplifica el proceso de generación de documentos administrativos para trámites universitarios.
+**Formatos UPMYS** permite completar formularios en línea y exportarlos como documentos Word (.docx) listos para revisar, imprimir y firmar. La aplicación simplifica el proceso de generación de documentos administrativos para trámites universitarios.
 
 > Este repositorio contiene una herramienta de generación de documentos. No es un sistema oficial de recepción, validación o almacenamiento de trámites.
 
@@ -52,7 +52,7 @@ Una aplicación web para generar documentos en formato Word a partir de formular
 ## Estructura del Proyecto
 
 ```
-upmys-generador-formatos/
+formatos-upmys/
 ├── src/
 │   ├── lib/
 │   │   ├── components/       # Componentes reutilizables

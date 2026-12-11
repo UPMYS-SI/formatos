@@ -5,19 +5,19 @@
 </script>
 
 <svelte:head>
-  <title>Formatos UPMYS - Portal de Trámites</title>
+  <title>Formatos UPMYS</title>
   <meta
     name="description"
     content="Portal institucional para generar formatos de Estadías Profesionales y Servicio Social de UPMYS."
   />
 </svelte:head>
 
-<Header title="Portal de Trámites Profesionales" />
+<Header title="Formatos UPMYS" />
 
 <main class="main-content main-content-narrow">
   <section style="margin-bottom: 2rem;">
     <div class="eyebrow" style="margin-bottom: 0.5rem;">UPMYS</div>
-    <h1 class="display-title">Herramientas Institucionales</h1>
+    <h1 class="display-title">Formatos Institucionales</h1>
     <p class="subtitle" style="margin-top: 0.375rem; max-width: 620px;">
       Acceda a los formularios oficiales para generar documentos de Estadías Profesionales y Servicio Social.
     </p>

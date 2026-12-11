@@ -16,7 +16,7 @@
 
           <div class="footer-brand-text">
             <span class="footer-eyebrow">UPMYS</span>
-            <strong>Portal de Trámites Profesionales</strong>
+            <strong>Formatos UPMYS</strong>
           </div>
         </div>
 
